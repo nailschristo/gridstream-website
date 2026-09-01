@@ -4,7 +4,7 @@
 // the header nav link, the footer link, and the home page spotlight section.
 // The page code lives in src/pages/Agentic.jsx and is kept intact; flip this to
 // `true` to re-enable the page everywhere at once.
-export const SHOW_AGENTIC = false
+export const SHOW_AGENTIC = true
 
 // SHOW_SUPPORT controls the customer service-request surfaces — the /support
 // and /support/status routes plus the footer link. Pages live in

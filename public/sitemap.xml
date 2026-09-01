@@ -13,6 +13,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gridstream.ai/agentic</loc>
+    <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gridstream.ai/contact</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
