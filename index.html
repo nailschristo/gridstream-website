@@ -2,44 +2,106 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Gridstream Favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Primary SEO -->
-    <title>Gridstream | Federal Government Contracting | SDVOSB · VOSB · NC HUB Certified</title>
-    <meta name="description" content="Gridstream is an SDVOSB, VOSB, and NC HUB certified firm specializing in federal government contracting — prime contracting, tactical equipment supply, capture management, and program management. CAGE: 12H34 | UEI: TW2PWH3N98N7" />
-    <meta name="keywords" content="federal government contracting, SDVOSB, VOSB, veteran owned small business, service-disabled veteran owned small business, NC HUB certified, prime contracting, tactical equipment supply, capture management, proposal writing, program management, federal contractor, veteran owned business, CAGE 12H34, UEI TW2PWH3N98N7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="author" content="Gridstream" />
-    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#07111d" />
 
-    <!-- Open Graph / Social -->
+    <!-- Site-wide social defaults. Each page's title, description, canonical,
+         robots and og:title/description/url come from react-helmet-async; at
+         build time scripts/prerender.mjs renders every route and injects that
+         output in place of the app-head marker, so crawlers and link previews
+         get the correct head without running JavaScript. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gridstream" />
-    <meta property="og:url" content="https://gridstream.ai/" />
-    <meta property="og:title" content="Gridstream | Federal Government Contracting | SDVOSB · VOSB · NC HUB" />
-    <meta property="og:description" content="Gridstream is a Service-Disabled Veteran Owned Small Business specializing in federal government contracting — prime contracting, tactical equipment supply, capture management, and program management." />
-    <meta property="og:image" content="https://gridstream.ai/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://gridstream.ai/og-card.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Gridstream — Federal Government Contracting" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://gridstream.ai/og-card.png" />
+    <!--app-head-->
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Gridstream | Federal Government Contracting | SDVOSB · VOSB · NC HUB" />
-    <meta name="twitter:description" content="SDVOSB, VOSB & NC HUB certified federal contractor specializing in prime contracting, tactical equipment supply, capture management, and program management." />
-    <meta name="twitter:image" content="https://gridstream.ai/og-image.png" />
+    <!-- Organization + WebSite structured data. Static so it is present in
+         the raw HTML for every crawler, including those that do not render JS. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://gridstream.ai/#organization",
+          "name": "Gridstream",
+          "url": "https://gridstream.ai/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://gridstream.ai/og-image.png",
+            "width": 1024,
+            "height": 1024
+          },
+          "image": "https://gridstream.ai/og-card.png",
+          "description": "Gridstream is a Service-Disabled Veteran-Owned Small Business (SDVOSB), VOSB, and NC HUB certified federal contractor delivering training and graphic design, engineering, logistics, material sourcing, program management, agentic AI workflows, and AI agent discoverability services.",
+          "email": "contact@gridstream.ai",
+          "telephone": "+1-919-926-7100",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Raleigh",
+            "addressRegion": "NC",
+            "addressCountry": "US"
+          },
+          "areaServed": "US",
+          "identifier": [
+            { "@type": "PropertyValue", "propertyID": "CAGE", "value": "12H34" },
+            { "@type": "PropertyValue", "propertyID": "UEI", "value": "TW2PWH3N98N7" }
+          ],
+          "knowsAbout": [
+            "Federal government contracting",
+            "SDVOSB set-aside contracts",
+            "Training development and instructional design",
+            "Engineering services",
+            "Logistics and supply chain",
+            "Tactical equipment and material sourcing",
+            "Program management",
+            "Agentic AI workflows",
+            "AI agent discoverability and generative engine optimization"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "contact@gridstream.ai",
+            "telephone": "+1-919-926-7100",
+            "availableLanguage": "English"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://gridstream.ai/#website",
+          "url": "https://gridstream.ai/",
+          "name": "Gridstream",
+          "publisher": { "@id": "https://gridstream.ai/#organization" },
+          "inLanguage": "en-US"
+        }
+      ]
+    }
+    </script>
 
-    <!-- Canonical -->
-    <link rel="canonical" href="https://gridstream.ai/" />
-
-    <!-- Type system: Bricolage Grotesque (display) · Hanken Grotesk (body) · JetBrains Mono (data) -->
+    <!-- Type system: Bricolage Grotesque (display) · Hanken Grotesk (body) · JetBrains Mono (data).
+         Loaded non-blocking (print media until loaded) so the stylesheet does
+         not delay first paint; the noscript copy keeps it working without JS. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-
-    <script src="https://www.google.com/recaptcha/api.js?render=6LcXXXXXXXXXXXXXXXXXXXX"></script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    </noscript>
   </head>
   <body>
     <!-- Hidden form for Netlify Forms detection -->
@@ -75,7 +137,7 @@
       <input type="hidden" name="recaptchaToken" />
     </form>
 
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

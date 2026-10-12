@@ -116,11 +116,10 @@ const Agentic = () => {
   return (
     <div>
       <Helmet>
-        <title>Agentic Workflows | Gridstream — AI &amp; Autonomous Systems for Federal Operations</title>
-        <meta name="description" content="Gridstream designs, builds, and deploys agentic workflows for federal data processing, document intelligence, and decision-support — with audit trails, human-in-the-loop guardrails, and compliance-aware deployments." />
-        <meta name="keywords" content="agentic workflows, AI agents, federal AI consulting, government data processing, document intelligence, autonomous systems, decision support, multi-agent orchestration, FISMA, NIST 800-53, on-premise AI" />
-        <meta property="og:title" content="Agentic Workflows | Gridstream — AI for Federal Operations" />
-        <meta property="og:description" content="Custom agentic systems for federal data, documents, and decisions — built with audit trails, human checkpoints, and on-premise deployment options." />
+        <title>Agentic Workflows for Federal Operations | Gridstream</title>
+        <meta name="description" content="Agentic AI for federal data processing, document intelligence, and decision support, with audit trails, human-in-the-loop guardrails, and on-prem options." />
+        <meta property="og:title" content="Agentic Workflows for Federal Operations | Gridstream" />
+        <meta property="og:description" content="Agentic AI for federal data processing, document intelligence, and decision support, with audit trails, human-in-the-loop guardrails, and on-prem options." />
         <meta property="og:url" content="https://gridstream.ai/agentic" />
         <link rel="canonical" href="https://gridstream.ai/agentic" />
       </Helmet>
@@ -257,8 +256,9 @@ const Agentic = () => {
             }}
             className="text-[clamp(3rem,9.5vw,5.75rem)]"
           >
-            <span className="boot-line"><span style={{ animationDelay: '0.30s' }}>From data</span></span>
-            <span className="boot-line"><span style={{ animationDelay: '0.44s' }}>to <em style={{ fontStyle: 'normal', color: MINT }}>decision.</em></span></span>
+            <span className="boot-line"><span style={{ animationDelay: '0.30s' }}>Agentic workflows</span></span>{' '}
+            <span className="boot-line"><span style={{ animationDelay: '0.42s' }}>from data</span></span>{' '}
+            <span className="boot-line"><span style={{ animationDelay: '0.54s' }}>to <em style={{ fontStyle: 'normal', color: MINT }}>decision.</em></span></span>
           </h1>
 
           <p

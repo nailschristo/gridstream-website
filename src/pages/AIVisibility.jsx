@@ -153,6 +153,7 @@ const AIVisibility = () => {
         description: 'Gridstream makes businesses legible to AI assistants and agents — ChatGPT, Gemini, Perplexity, and Claude — through AI visibility audits, crawlability fixes, structured data, entity consistency, off-site citations, agentic commerce readiness, and monthly share-of-voice monitoring.',
         provider: {
           '@type': 'Organization',
+          '@id': 'https://gridstream.ai/#organization',
           name: 'Gridstream',
           url: 'https://gridstream.ai/',
           email: 'contact@gridstream.ai',
@@ -209,11 +210,10 @@ const AIVisibility = () => {
   return (
     <div>
       <Helmet>
-        <title>AI Agent Discoverability | Gridstream — Get Found by ChatGPT, Gemini, Perplexity &amp; Claude</title>
-        <meta name="description" content="Gridstream makes your business legible to AI agents — AI visibility audits, crawlability, structured data, entity consistency, off-site citations, agentic commerce readiness, and monthly share-of-voice monitoring across ChatGPT, Gemini, Perplexity, and Claude." />
-        <meta name="keywords" content="AI agent discoverability, AI visibility, generative engine optimization, GEO, AI search optimization, ChatGPT visibility, Perplexity citations, Gemini visibility, Claude visibility, llms.txt, schema.org structured data, entity consistency, agentic commerce, share of voice in AI answers, AI crawler" />
-        <meta property="og:title" content="AI Agent Discoverability | Gridstream — Get Found by AI Agents" />
-        <meta property="og:description" content="People ask ChatGPT, Gemini, Perplexity, and Claude what to buy and who to hire. If those tools can't read, trust, and cite your business, you're invisible to that customer. We fix that." />
+        <title>AI Agent Discoverability &amp; GEO Services | Gridstream</title>
+        <meta name="description" content="Get found by ChatGPT, Gemini, Perplexity, and Claude. AI visibility audits, structured data, entity consistency, and monthly share-of-voice reports." />
+        <meta property="og:title" content="AI Agent Discoverability &amp; GEO Services | Gridstream" />
+        <meta property="og:description" content="Get found by ChatGPT, Gemini, Perplexity, and Claude. AI visibility audits, structured data, entity consistency, and monthly share-of-voice reports." />
         <meta property="og:url" content={PAGE_URL} />
         <link rel="canonical" href={PAGE_URL} />
         <script type="application/ld+json">{JSON.stringify(schema)}</script>
@@ -348,7 +348,7 @@ const AIVisibility = () => {
           </div>
 
           <div className="glass-card lg:mt-2" data-reveal style={{ transitionDelay: '120ms' }}>
-            <h3 className="hud-label text-[11px] mb-6">Monthly report · Contents</h3>
+            <p className="hud-label text-[11px] mb-6">Monthly report · Contents</p>
             <div className="space-y-5">
               {measures.map((m, i) => (
                 <div key={m.title} className={`flex items-start gap-4 ${i > 0 ? 'border-t border-white/[0.08] pt-5' : ''}`}>

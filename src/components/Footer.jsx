@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="col-span-1 md:col-span-2">
             <div className="mb-4">
               <img
-                src="/Gridstream White.svg"
+                src="/gridstream-logo-white.svg"
                 alt="Gridstream"
                 className="h-7 w-auto"
               />
@@ -34,7 +34,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="hud-label text-[11px] mb-4">Quick Links</h3>
+            <p className="hud-label text-[11px] mb-4">Quick Links</p>
             <ul className="space-y-2">
               <li>
                 <Link to="/" className="text-white/70 hover:text-primary-green transition-colors text-sm">
@@ -80,7 +80,7 @@ const Footer = () => {
 
           {/* Business Info */}
           <div>
-            <h3 className="hud-label text-[11px] mb-4">Business Info</h3>
+            <p className="hud-label text-[11px] mb-4">Business Info</p>
             <ul className="space-y-2 text-white/70 text-sm">
               <li className="flex flex-col">
                 <span className="hud-label text-[10px] mb-0.5">CAGE Code</span>
@@ -108,7 +108,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/[0.08] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-white/40 text-sm">
+          <p className="text-white/40 text-sm" suppressHydrationWarning>
             © {new Date().getFullYear()} Gridstream. All rights reserved.
           </p>
         </div>

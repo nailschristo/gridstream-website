@@ -40,11 +40,10 @@ const About = () => {
   return (
     <div>
       <Helmet>
-        <title>About Gridstream | SDVOSB · VOSB · NC HUB Certified Federal Contractor</title>
-        <meta name="description" content="Learn about Gridstream — an SDVOSB, VOSB, and NC HUB certified federal contractor specializing in training &amp; graphic design, engineering, logistics, material sourcing, and program management. CAGE: 12H34 | UEI: TW2PWH3N98N7" />
-        <meta name="keywords" content="about Gridstream, SDVOSB federal contractor, VOSB, veteran owned small business, NC HUB certified, veteran owned business, prime contracting, online training modules, instructional design, graphic design, training development, engineering contracts, logistics, material sourcing, tactical equipment supply, program management, CAGE 12H34" />
-        <meta property="og:title" content="About Gridstream | SDVOSB · VOSB · NC HUB Certified" />
-        <meta property="og:description" content="Gridstream is an SDVOSB, VOSB, and NC HUB certified federal contractor — built on military values, proven expertise, and a commitment to mission success." />
+        <title>About Gridstream | Veteran-Owned Federal Contractor</title>
+        <meta name="description" content="Gridstream is a service-disabled veteran-owned federal contractor built on military values, federal marketplace expertise, and a record of mission success." />
+        <meta property="og:title" content="About Gridstream | Veteran-Owned Federal Contractor" />
+        <meta property="og:description" content="Gridstream is a service-disabled veteran-owned federal contractor built on military values, federal marketplace expertise, and a record of mission success." />
         <meta property="og:url" content="https://gridstream.ai/about" />
         <link rel="canonical" href="https://gridstream.ai/about" />
       </Helmet>
@@ -99,7 +98,7 @@ const About = () => {
               To be the federal marketplace's most trusted veteran-owned contractor — known for delivering results, building powerful teaming relationships, and setting the standard for integrity and performance in government contracting.
             </p>
             <div className="border-t border-white/[0.08] pt-6">
-              <h4 className="hud-label text-[11px] mb-4">Key Differentiators</h4>
+              <p className="hud-label text-[11px] mb-4">Key Differentiators</p>
               <ul className="space-y-3 text-dim">
                 {[
                   'Eligible for federal set-aside and sole-source contract awards',
@@ -229,7 +228,7 @@ const About = () => {
           </div>
 
           <div className="glass-card max-w-2xl mx-auto" data-reveal>
-            <h3 className="hud-label text-[11px] mb-6 text-center">Federal Business Identifiers</h3>
+            <p className="hud-label text-[11px] mb-6 text-center">Federal Business Identifiers</p>
             <div className="grid grid-cols-2 gap-6">
               <div className="text-center">
                 <p className="hud-label text-[10px] mb-2">CAGE Code</p>

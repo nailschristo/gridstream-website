@@ -69,11 +69,10 @@ const Home = () => {
   return (
     <div>
       <Helmet>
-        <title>Gridstream | Federal Government Contracting | SDVOSB · VOSB · NC HUB Certified</title>
-        <meta name="description" content="Gridstream is an SDVOSB, VOSB, and NC HUB certified firm delivering federal contracting excellence — training &amp; graphic design, engineering, logistics, material sourcing, and program management. CAGE: 12H34 | UEI: TW2PWH3N98N7" />
-        <meta name="keywords" content="federal government contracting, SDVOSB, VOSB, veteran owned small business, service-disabled veteran owned small business, NC HUB certified, prime contracting, training development, online training modules, instructional design, graphic design, engineering contracts, logistics, material sourcing, tactical equipment supply, program management, veteran owned business" />
-        <meta property="og:title" content="Gridstream | Federal Government Contracting | SDVOSB · VOSB · NC HUB" />
-        <meta property="og:description" content="SDVOSB, VOSB & NC HUB certified federal contractor delivering training &amp; graphic design, engineering, logistics, material sourcing, and program management." />
+        <title>Gridstream | SDVOSB Federal Government Contractor</title>
+        <meta name="description" content="SDVOSB, VOSB, and NC HUB certified federal contractor delivering training, engineering, logistics, material sourcing, and program management nationwide." />
+        <meta property="og:title" content="Gridstream | SDVOSB Federal Government Contractor" />
+        <meta property="og:description" content="SDVOSB, VOSB, and NC HUB certified federal contractor delivering training, engineering, logistics, material sourcing, and program management nationwide." />
         <meta property="og:url" content="https://gridstream.ai/" />
         <link rel="canonical" href="https://gridstream.ai/" />
       </Helmet>
@@ -138,9 +137,9 @@ const Home = () => {
                   <span className="hud-label text-[11px] text-white/55">Featured · New Capability</span>
                 </div>
 
-                <h3 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-white leading-[1.05] mb-4 tracking-tight">
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl md:text-4xl text-white leading-[1.05] mb-4 tracking-tight">
                   Agentic Workflows for <span className="text-primary-green">federal operations.</span>
-                </h3>
+                </h2>
 
                 <p className="text-dim text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
                   Custom autonomous systems for data manipulation, document processing, and decision-support — designed with audit trails, human-in-the-loop checkpoints, and on-premise deployment options the mission demands.

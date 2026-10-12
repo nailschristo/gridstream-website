@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Globe } from '../lib/globe'
 
 // ─── Palette ────────────────────────────────────────────────────────────────
 const PALETTE = {
@@ -59,8 +58,14 @@ function GlobeView({ options, style }) {
   const ref = useRef(null)
   useEffect(() => {
     if (!ref.current) return
-    const g = new Globe(ref.current, options)
-    return () => g.destroy()
+    // three.js (~600 KB) is loaded on demand after first paint so it never
+    // sits on the critical path for the page text.
+    let globe = null
+    let cancelled = false
+    import('../lib/globe').then(({ Globe }) => {
+      if (!cancelled && ref.current) globe = new Globe(ref.current, options)
+    })
+    return () => { cancelled = true; globe?.destroy() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return <div ref={ref} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', ...style }} />
@@ -191,8 +196,9 @@ const Hero = () => {
           fontFamily: DISPLAY, fontWeight: 600, lineHeight: 0.94, letterSpacing: '-0.035em',
           margin: 0, marginBottom: 28,
         }} className="text-[clamp(3.25rem,11vw,6.5rem)]">
-          <span className="boot-line"><span style={{ animationDelay: '0.30s' }}>From requirement</span></span>
-          <span className="boot-line"><span style={{ animationDelay: '0.44s' }}>to <em style={{ fontStyle: 'normal', color: PALETTE.mint }}>delivery.</em></span></span>
+          <span className="boot-line"><span style={{ animationDelay: '0.30s' }}>Federal contracting</span></span>{' '}
+          <span className="boot-line"><span style={{ animationDelay: '0.42s' }}>from requirement</span></span>{' '}
+          <span className="boot-line"><span style={{ animationDelay: '0.54s' }}>to <em style={{ fontStyle: 'normal', color: PALETTE.mint }}>delivery.</em></span></span>
         </h1>
 
         <p className="boot text-base sm:text-[17px]" style={{ animationDelay: '0.72s', fontFamily: '"Hanken Grotesk", system-ui, sans-serif', lineHeight: 1.55, color: PALETTE.dim, maxWidth: 480, margin: 0, marginBottom: 38 }}>

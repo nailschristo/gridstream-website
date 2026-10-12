@@ -25,7 +25,7 @@ const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center">
             <img
-              src="/Gridstream White.svg"
+              src="/gridstream-logo-white.svg"
               alt="Gridstream"
               className="h-6 w-auto"
             />
