@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { SHOW_AGENTIC } from '../config'
+import { SHOW_AGENTIC, SHOW_AI_VISIBILITY } from '../config'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -10,6 +10,7 @@ const Header = () => {
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     ...(SHOW_AGENTIC ? [{ name: 'Agentic', href: '/agentic' }] : []),
+    ...(SHOW_AI_VISIBILITY ? [{ name: 'AI Visibility', href: '/ai-visibility' }] : []),
     { name: 'Contact', href: '/contact' },
   ]
 

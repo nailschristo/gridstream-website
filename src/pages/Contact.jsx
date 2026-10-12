@@ -91,7 +91,8 @@ const Contact = () => {
   const services = [
     'Prime Contracting', 'Training & Graphic Design', 'Engineering',
     'Logistics', 'Material Sourcing', 'Fuel Supply Contracts',
-    'Tactical Equipment Supply', 'Program Management', 'Teaming Opportunities'
+    'Tactical Equipment Supply', 'Program Management', 'AI Agent Discoverability',
+    'Teaming Opportunities'
   ]
   const industries = [
     'Federal Government', 'Department of Defense', 'State & Local Government',

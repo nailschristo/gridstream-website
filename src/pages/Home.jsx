@@ -1,11 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { GraduationCap, Shield, ShieldCheck, Wrench, BarChart3, Award, Landmark, BookOpen, Star, Package, Code2 } from 'lucide-react'
+import { GraduationCap, Shield, ShieldCheck, Wrench, BarChart3, Award, Landmark, BookOpen, Star, Package, Code2, Radar } from 'lucide-react'
 import Hero from '../components/Hero'
 import SectionHeader from '../components/SectionHeader'
 import AgentMesh from '../components/AgentMesh'
-import { SHOW_AGENTIC } from '../config'
+import { SHOW_AGENTIC, SHOW_AI_VISIBILITY } from '../config'
 
 const Home = () => {
   const services = [
@@ -38,7 +38,14 @@ const Home = () => {
       title: 'Software & Implementation',
       description: 'Custom software development, systems integration, and implementation services supporting federal modernization and mission requirements.',
       icon: Code2
-    }
+    },
+    // Gated by SHOW_AI_VISIBILITY; links through to the dedicated page.
+    ...(SHOW_AI_VISIBILITY ? [{
+      title: 'AI Agent Discoverability',
+      description: 'AI visibility audits, structured data, entity consistency, and off-site citations so ChatGPT, Gemini, Perplexity, and Claude can read, trust, and recommend your business.',
+      icon: Radar,
+      href: '/ai-visibility'
+    }] : [])
   ]
 
   const differentiators = [
@@ -86,9 +93,13 @@ const Home = () => {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {services.map((service, index) => (
-              <div
+            {services.map((service, index) => {
+              // Services with an `href` render as a link to their dedicated page.
+              const Card = service.href ? Link : 'div'
+              return (
+              <Card
                 key={index}
+                {...(service.href ? { to: service.href } : {})}
                 className="glass-card flex flex-col"
                 data-reveal
                 style={{ transitionDelay: `${index * 80}ms` }}
@@ -98,8 +109,9 @@ const Home = () => {
                 </div>
                 <h3 className="text-lg font-display font-semibold mb-2 text-white">{service.title}</h3>
                 <p className="text-dim text-sm leading-relaxed flex-grow">{service.description}</p>
-              </div>
-            ))}
+              </Card>
+              )
+            })}
           </div>
         </div>
       </section>

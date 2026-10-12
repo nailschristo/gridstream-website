@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { SHOW_AGENTIC } from '../config'
+import { SHOW_AGENTIC, SHOW_AI_VISIBILITY } from '../config'
 
 const Footer = () => {
   return (
@@ -50,6 +50,13 @@ const Footer = () => {
                 <li>
                   <Link to="/agentic" className="text-white/70 hover:text-primary-green transition-colors text-sm">
                     Agentic Workflows
+                  </Link>
+                </li>
+              )}
+              {SHOW_AI_VISIBILITY && (
+                <li>
+                  <Link to="/ai-visibility" className="text-white/70 hover:text-primary-green transition-colors text-sm">
+                    AI Agent Discoverability
                   </Link>
                 </li>
               )}

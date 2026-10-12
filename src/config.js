@@ -6,6 +6,11 @@
 // `true` to re-enable the page everywhere at once.
 export const SHOW_AGENTIC = true
 
+// SHOW_AI_VISIBILITY controls every AI Agent Discoverability surface — the
+// /ai-visibility route, the header nav link, the footer link, and the home page
+// capability card. The page code lives in src/pages/AIVisibility.jsx.
+export const SHOW_AI_VISIBILITY = true
+
 // SHOW_SUPPORT controls the customer service-request surfaces — the /support
 // and /support/status routes plus the footer link. Pages live in
 // src/pages/Support.jsx and src/pages/SupportStatus.jsx.
