@@ -27,7 +27,7 @@ function App() {
       <ScrollReveal />
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-grow">
+        <main id="main" className="flex-grow">
           <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
             <Routes>
               <Route path="/" element={<Home />} />

@@ -88,20 +88,9 @@
     }
     </script>
 
-    <!-- Type system: Bricolage Grotesque (display) · Hanken Grotesk (body) · JetBrains Mono (data).
-         Loaded non-blocking (print media until loaded) so the stylesheet does
-         not delay first paint; the noscript copy keeps it working without JS. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    </noscript>
+    <!-- Same brand families on first paint without an external font request. -->
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <!-- Hidden form for Netlify Forms detection -->

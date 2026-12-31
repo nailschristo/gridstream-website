@@ -1,142 +1,66 @@
-import React, { useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import React, { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { SHOW_AGENTIC, SHOW_AI_VISIBILITY } from '../config'
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+const links = [
+  ['Home', '/'],
+  ['About', '/about'],
+  ...(SHOW_AGENTIC ? [['Agentic Workflows', '/agentic']] : []),
+  ...(SHOW_AI_VISIBILITY ? [['AI Visibility', '/ai-visibility']] : []),
+]
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const toggle = useRef(null)
   const location = useLocation()
-
-  const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    ...(SHOW_AGENTIC ? [{ name: 'Agentic', href: '/agentic' }] : []),
-    ...(SHOW_AI_VISIBILITY ? [{ name: 'AI Visibility', href: '/ai-visibility' }] : []),
-    { name: 'Contact', href: '/contact' },
-  ]
-
-  const isActive = (path) => location.pathname === path
-
+  useEffect(() => setOpen(false), [location])
+  useEffect(() => {
+    if (!open) return
+    const close = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current.focus()
+      }
+    }
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [open])
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-3 sm:pt-4">
-      <nav className={`max-w-7xl mx-auto glass-nav transition-all duration-500 ease-in-out overflow-hidden ${
-        isMenuOpen ? 'shadow-2xl' : ''
-      }`}>
-        <div className="relative flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img
-              src="/gridstream-logo-white.svg"
-              alt="Gridstream"
-              className="h-6 w-auto"
-            />
-          </Link>
-
-          {/* Desktop Navigation — absolutely centered in the bar */}
-          <div className="hidden md:flex items-center gap-1 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={`px-3.5 py-1.5 rounded-full text-sm tracking-wide transition-all duration-300 ${
-                  isActive(item.href)
-                    ? 'text-primary-green bg-white/[0.06]'
-                    : 'text-white/70 hover:text-white hover:bg-white/[0.05]'
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <Link to="/contact" className="glass-button-cta">
-              Get Started
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/[0.06] transition-colors duration-300"
-            aria-label="Toggle menu"
-          >
-            <svg
-              className={`w-6 h-6 transition-transform duration-300 ${
-                isMenuOpen ? 'rotate-90' : ''
-              }`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {isMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
+    <header
+      className="masthead"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <nav className="frame" aria-label="Main">
+        <Link to="/" className="wordmark">
+          <img src="/gridstream-logo-white.svg" alt="Gridstream" />
+        </Link>
+        <button
+          ref={toggle}
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="nav-links"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <div id="nav-links" onClick={() => setOpen(false)} className={open ? 'expanded' : ''}>
+          {links.map(([name, to]) => (
+            <NavLink key={to} to={to} end>
+              {name}
+            </NavLink>
+          ))}
         </div>
-
-        {/* Mobile Navigation */}
-        <div className={`md:hidden transition-all duration-500 ease-in-out ${
-          isMenuOpen
-            ? 'max-h-96 opacity-100 mt-4 pb-4'
-            : 'max-h-0 opacity-0 mt-0 pb-0'
-        }`}>
-          <div className="border-t border-white/[0.10] pt-4">
-            <div className="flex flex-col space-y-2">
-              {navigation.map((item, index) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-lg text-sm font-medium tracking-wide transition-all duration-300 transform ${
-                    isMenuOpen
-                      ? 'translate-y-0 opacity-100'
-                      : 'translate-y-4 opacity-0'
-                  } ${
-                    isActive(item.href)
-                      ? 'bg-white/[0.06] text-primary-green'
-                      : 'text-white/70 hover:bg-white/[0.05] hover:text-white'
-                  }`}
-                  style={{
-                    transitionDelay: isMenuOpen ? `${index * 100}ms` : '0ms'
-                  }}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              <Link
-                to="/contact"
-                onClick={() => setIsMenuOpen(false)}
-                className={`px-4 py-2.5 bg-primary-green text-ink rounded-lg text-sm font-semibold text-center mt-1 transition-all duration-300 transform ${
-                  isMenuOpen
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-4 opacity-0'
-                }`}
-                style={{
-                  transitionDelay: isMenuOpen ? `${navigation.length * 100}ms` : '0ms'
-                }}
-              >
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
+        <Link to="/contact" className="contact-link">
+          Contact us <ArrowUpRight size={17} />
+        </Link>
       </nav>
     </header>
   )
 }
-
-export default Header

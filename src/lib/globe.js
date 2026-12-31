@@ -1,445 +1,319 @@
-// globe.js — Three.js globe with animated freight lanes.
-// Ported from the Gridstream v2 design handoff (Variant A · Mission Control).
-// Single class, no deps beyond THREE.
-//
-// Usage:
-//   const g = new Globe(container, {
-//     surface: 'graticule' | 'dots' | 'wireframe' | 'solid',
-//     arcColor: 0x48d8a0,
-//     accentColor: 0x48d8a0,
-//     atmosphereColor: 0x48d8a0,
-//     atmosphereIntensity: 1.0,
-//     autoRotate: true,
-//     rings: false,
-//     points: [{ lat, lng, color }],
-//     arcs:   [{ from: [lat, lng], to: [lat, lng], color, duration, delay }],
-//   });
-//   g.destroy();
+// Orthographic projection. land.json is a run-length encoding of Natural Earth
+// land (world-atlas 50m): [latitude index, samples in row, start, end, ...].
+import bands from './land.json'
 
-import * as THREE from 'three'
-
-export class Globe {
-  constructor(container, opts) {
-    this.container = container
-    this.opts = Object.assign({
-      surface: 'graticule',
-      radius: 1,
-      cameraDistance: 2.85,
-      cameraFov: 28,
-      rotationSpeed: 0.0007,
-      tilt: 0.32,
-      pitch: 0,
-      yaw: 0.4,
-      autoRotate: true,
-      rings: false,
-      arcColor: 0x48d8a0,
-      accentColor: 0x48d8a0,
-      atmosphereColor: 0x48d8a0,
-      atmosphereIntensity: 1.0,
-      innerColor: 0x0b1426,
-      graticuleOpacity: 0.32,
-      showGraticule: true,
-      points: [],
-      arcs: [],
-    }, opts || {})
-
-    this._init()
-    this._build()
-    this._tick = this._tick.bind(this)
-    this._start = performance.now()
-    this._running = true
-    requestAnimationFrame(this._tick)
-
-    this._resizeObs = new ResizeObserver(() => this._resize())
-    this._resizeObs.observe(this.container)
-  }
-
-  _init() {
-    const w = this.container.clientWidth || 600
-    const h = this.container.clientHeight || 600
-
-    this.scene = new THREE.Scene()
-    this.camera = new THREE.PerspectiveCamera(this.opts.cameraFov, w / h, 0.1, 100)
-    this.camera.position.set(0, 0, this.opts.cameraDistance)
-
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    this.renderer.setSize(w, h)
-    this.renderer.setClearColor(0x000000, 0)
-    this.renderer.domElement.style.display = 'block'
-    this.container.appendChild(this.renderer.domElement)
-
-    this.root = new THREE.Group()
-    this.root.rotation.x = this.opts.pitch
-    this.root.rotation.z = this.opts.tilt
-    this.scene.add(this.root)
-
-    this.earth = new THREE.Group()
-    this.earth.rotation.y = this.opts.yaw
-    this.root.add(this.earth)
-  }
-
-  _resize() {
-    const w = this.container.clientWidth
-    const h = this.container.clientHeight
-    if (!w || !h) return
-    this.camera.aspect = w / h
-    this.camera.updateProjectionMatrix()
-    this.renderer.setSize(w, h)
-  }
-
-  _build() {
-    this._buildSurface()
-    this._buildAtmosphere()
-    if (this.opts.rings) this._buildRings()
-    this._buildPoints()
-    this._buildArcs()
-  }
-
-  _buildSurface() {
-    const r = this.opts.radius
-    const accent = new THREE.Color(this.opts.accentColor)
-    const inner = new THREE.Color(this.opts.innerColor)
-
-    if (this.opts.surface === 'graticule') {
-      // dark inner sphere + graticule lines
-      const innerMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(r * 0.995, 64, 64),
-        new THREE.MeshBasicMaterial({ color: inner })
-      )
-      this.earth.add(innerMesh)
-      if (this.opts.showGraticule) this._addGraticule(r * 1.001, accent, this.opts.graticuleOpacity)
-    } else if (this.opts.surface === 'dots') {
-      // dotted-mesh sphere — no inner sphere, points only
-      this._addDottedSphere(r, accent)
-    } else if (this.opts.surface === 'wireframe') {
-      const wf = new THREE.LineSegments(
-        new THREE.WireframeGeometry(new THREE.SphereGeometry(r, 28, 18)),
-        new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.28 })
-      )
-      this.earth.add(wf)
-      // very faint inner sphere to give occlusion
-      const innerMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(r * 0.98, 48, 48),
-        new THREE.MeshBasicMaterial({ color: inner, transparent: true, opacity: 0.4 })
-      )
-      this.earth.add(innerMesh)
-    } else if (this.opts.surface === 'solid') {
-      const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(r, 64, 64),
-        new THREE.MeshBasicMaterial({ color: inner })
-      )
-      this.earth.add(sphere)
-      if (this.opts.showGraticule) this._addGraticule(r * 1.001, accent, this.opts.graticuleOpacity)
+const { PI, sin, cos, acos, hypot } = Math
+const rad = PI / 180
+const mint = '#48d8a0'
+function sphere(lat, lon) {
+  const ring = cos(lat * rad)
+  return [ring * sin(lon * rad), sin(lat * rad), ring * cos(lon * rad)]
+}
+const land = []
+for (const [i, n, ...runs] of bands) {
+  for (let k = 0; k < runs.length; k += 2) {
+    for (let j = runs[k]; j < runs[k + 1]; j++) {
+      land.push(...sphere(i * 0.72, ((j + (i % 2 ? 0.5 : 0)) * 360) / n - 180))
     }
   }
+}
+const grid = []
+for (let i = -75; i <= 75; i += 15) grid.push(Array.from({ length: 181 }, (_, j) => sphere(i, j * 2)))
+for (let i = 0; i < 360; i += 15) grid.push(Array.from({ length: 91 }, (_, j) => sphere(j * 2 - 90, i)))
 
-  _addGraticule(r, color, opacity) {
-    const pts = []
-    // meridians every 30°
-    for (let lng = 0; lng < 360; lng += 30) {
-      for (let lat = -90; lat < 90; lat += 3) {
-        pts.push(this._llToVec(lat, lng, r), this._llToVec(lat + 3, lng, r))
+// Illustrative lanes, not a real-time shipment feed. Raleigh is node zero.
+const ports = [
+  [35.78, -78.64],
+  [32.72, -117.16],
+  [61.22, -149.9],
+  [21.3, -157.86],
+  [51.51, -0.13],
+  [48.78, 9.18],
+  [26.06, 50.55],
+  [11.59, 43.15],
+  [35.68, 139.69],
+  [13.44, 144.79],
+  [-7.31, 72.41],
+].map(([lat, lon]) => sphere(lat, lon))
+const paths = [
+  [0, 4],
+  [1, 0],
+  [0, 6],
+  [2, 0],
+  [1, 3],
+  [3, 9],
+  [4, 7],
+  [5, 6],
+  [6, 8],
+  [8, 2],
+  [6, 10],
+  [8, 9],
+  [10, 9],
+  [3, 8],
+  [2, 1],
+  [7, 10],
+].map(([a, b]) => {
+  const start = ports[a],
+    end = ports[b]
+  const d = acos(start.reduce((sum, v, i) => sum + v * end[i], 0))
+  return Array.from({ length: 81 }, (_, i) => {
+    const t = i / 80,
+      h = (1 + 0.158 * d * sin(PI * t)) / sin(d)
+    return start.map((v, j) => h * (sin((1 - t) * d) * v + sin(t * d) * end[j]))
+  })
+})
+
+const tilt = 23 * rad,
+  roll = -12 * rad
+const ct = cos(tilt),
+  st = sin(tilt),
+  cr = cos(roll),
+  sr = sin(roll)
+
+export function mountGlobe(canvas) {
+  const c = canvas.getContext('2d')
+  let width,
+    radius,
+    ocean,
+    limb,
+    light,
+    angle = 57 * rad,
+    time = 0
+  let frame,
+    last,
+    dragging = null,
+    visible = true,
+    paused = true
+  const events = new AbortController()
+  const on = (target, name, handler) => target.addEventListener(name, handler, { signal: events.signal })
+  function circle(x, y, r, fill, stroke, weight = 1) {
+    c.beginPath()
+    c.arc(x, y, r, 0, 2 * PI)
+    if (fill) {
+      c.fillStyle = fill
+      c.fill()
+    }
+    if (stroke) {
+      c.lineWidth = weight
+      c.strokeStyle = stroke
+      c.stroke()
+    }
+  }
+  function draw() {
+    if (!width) return
+    const r = radius,
+      ca = cos(angle),
+      sa = sin(angle)
+    c.clearRect(-width / 2, -width / 2, width, width)
+    circle(0, 0, r * 1.22, limb)
+    circle(0, 0, r, ocean)
+    // Meridian and point layers share a fixed solar terminator.
+    c.save()
+    c.rotate(roll)
+    const project = ([x, y, z]) => {
+      const p = z * ca - x * sa
+      return [(x * ca + z * sa) * r, (st * p - ct * y) * r, ct * p + st * y]
+    }
+    c.lineWidth = 0.65
+    c.strokeStyle = 'rgba(148,213,240,.2)'
+    c.beginPath()
+    for (const line of grid) {
+      let pen = false
+      for (const point of line) {
+        const [x, y, z] = project(point)
+        if (z >= 0) {
+          if (pen) c.lineTo(x, y)
+          else c.moveTo(x, y)
+        }
+        pen = z >= 0
       }
     }
-    // parallels every 30°, plus equator
-    for (let lat = -60; lat <= 60; lat += 30) {
-      for (let lng = 0; lng < 360; lng += 3) {
-        pts.push(this._llToVec(lat, lng, r), this._llToVec(lat, lng + 3, r))
+    c.stroke()
+    // Batch dots by light level instead of changing paint thousands of times.
+    const batches = Array.from({ length: 7 }, () => [])
+    for (let i = 0; i < land.length; i += 3) {
+      const x = land[i],
+        y = land[i + 1],
+        z = land[i + 2],
+        p = z * ca - x * sa,
+        depth = ct * p + st * y
+      if (depth <= 0) continue
+      const u = x * ca + z * sa,
+        v = st * p - ct * y
+      const level = Math.max(
+        0,
+        Math.min(6, Math.floor(3.6 - 2 * u - 3 * v + depth * 0.45 + (i % 11) * 0.09)),
+      )
+      batches[level].push(u * r, v * r, Math.max(0.48, r * 0.00345) * (0.56 + 0.44 * depth))
+    }
+    const tones = ['#1a4162', '#21587a', '#286e90', '#338fad', '#4baabf', '#63c8cc', '#8adcd9']
+    batches.forEach((pts, k) => {
+      c.beginPath()
+      c.fillStyle = tones[k]
+      for (let j = 0; j < pts.length; j += 3) {
+        c.moveTo(pts[j] + pts[j + 2], pts[j + 1])
+        c.arc(pts[j], pts[j + 1], pts[j + 2], 0, 2 * PI)
       }
-    }
-    const geo = new THREE.BufferGeometry().setFromPoints(pts)
-    const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity })
-    this.earth.add(new THREE.LineSegments(geo, mat))
-  }
-
-  _addDottedSphere(r, color) {
-    const count = 1800
-    const positions = new Float32Array(count * 3)
-    const phi0 = Math.PI * (Math.sqrt(5) - 1) // golden angle
-    for (let i = 0; i < count; i++) {
-      const y = 1 - (i / (count - 1)) * 2 // -1..1
-      const rad = Math.sqrt(1 - y * y)
-      const theta = phi0 * i
-      positions[i * 3]     = r * rad * Math.cos(theta)
-      positions[i * 3 + 1] = r * y
-      positions[i * 3 + 2] = r * rad * Math.sin(theta)
-    }
-    const geo = new THREE.BufferGeometry()
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const mat = new THREE.PointsMaterial({
-      color,
-      size: 0.013,
-      transparent: true,
-      opacity: 0.7,
-      sizeAttenuation: true,
-      depthWrite: false,
+      c.fill()
     })
-    this.earth.add(new THREE.Points(geo, mat))
-  }
-
-  _buildAtmosphere() {
-    const r = this.opts.radius
-    const color = new THREE.Color(this.opts.atmosphereColor)
-    const mat = new THREE.ShaderMaterial({
-      transparent: true,
-      side: THREE.BackSide,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      uniforms: {
-        glowColor: { value: color },
-        intensity: { value: this.opts.atmosphereIntensity },
-      },
-      vertexShader: [
-        'varying vec3 vNormal;',
-        'void main() {',
-        '  vNormal = normalize(normalMatrix * normal);',
-        '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
-        '}',
-      ].join('\n'),
-      fragmentShader: [
-        'uniform vec3 glowColor;',
-        'uniform float intensity;',
-        'varying vec3 vNormal;',
-        'void main() {',
-        '  float f = pow(0.62 - dot(vNormal, vec3(0., 0., 1.0)), 2.2);',
-        '  gl_FragColor = vec4(glowColor, f * intensity);',
-        '}',
-      ].join('\n'),
-    })
-    const atm = new THREE.Mesh(new THREE.SphereGeometry(r * 1.18, 64, 64), mat)
-    this.root.add(atm)
-  }
-
-  _buildRings() {
-    const colors = [this.opts.accentColor, 0x4a90e2, this.opts.accentColor]
-    const radii = [1.45, 1.75, 2.1]
-    const tilts = [
-      [0.4, 0, 0.6],
-      [-0.5, 0.3, -0.3],
-      [0.15, -0.4, 0.7],
-    ]
-    this._rings = []
-    radii.forEach((rad, i) => {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(rad, 0.0035, 6, 160),
-        new THREE.MeshBasicMaterial({ color: colors[i], transparent: true, opacity: 0.32 })
-      )
-      ring.rotation.set(tilts[i][0], tilts[i][1], tilts[i][2])
-      this.root.add(ring)
-
-      // satellite dot riding the ring
-      const sat = new THREE.Mesh(
-        new THREE.SphereGeometry(0.028, 12, 12),
-        new THREE.MeshBasicMaterial({ color: colors[i] })
-      )
-      ring.add(sat)
-      ring.userData.sat = sat
-      ring.userData.radius = rad
-      ring.userData.angle = i * 1.7
-      ring.userData.speed = 0.0005 + i * 0.00025
-      sat.position.set(rad, 0, 0)
-      this._rings.push(ring)
-    })
-  }
-
-  _buildPoints() {
-    // Tactical station marker — bright pinhead core, two concentric radar-ping
-    // rings flat on the surface, plus a thin vertical beacon beam pointing
-    // radially out so each node reads as a transmitter, not a bump.
-    this._points = []
-    const defaultColor = new THREE.Color(this.opts.accentColor)
-    const r = this.opts.radius
-    for (const p of this.opts.points) {
-      const col = p.color != null ? new THREE.Color(p.color) : defaultColor
-      const pos = this._llToVec(p.lat, p.lng, r * 1.006)
-      const normal = pos.clone().normalize()
-
-      // pinhead core
-      const core = new THREE.Mesh(
-        new THREE.SphereGeometry(0.009, 14, 14),
-        new THREE.MeshBasicMaterial({ color: col })
-      )
-      core.position.copy(pos)
-      this.earth.add(core)
-
-      // inner ring — quick, tight ping
-      const ring1 = new THREE.Mesh(
-        new THREE.RingGeometry(0.020, 0.024, 48),
-        new THREE.MeshBasicMaterial({
-          color: col, transparent: true, opacity: 0.95,
-          side: THREE.DoubleSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-      )
-      ring1.position.copy(pos)
-      ring1.lookAt(0, 0, 0)
-      this.earth.add(ring1)
-
-      // outer ring — slower, wider radar wave (out of phase)
-      const ring2 = new THREE.Mesh(
-        new THREE.RingGeometry(0.028, 0.031, 64),
-        new THREE.MeshBasicMaterial({
-          color: col, transparent: true, opacity: 0.6,
-          side: THREE.DoubleSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-      )
-      ring2.position.copy(pos)
-      ring2.lookAt(0, 0, 0)
-      this.earth.add(ring2)
-
-      // beacon beam — short vertex-colored line going radially outward,
-      // fades to nothing at the tip so it reads as a transmitter beam
-      const beamLen = 0.16
-      const tip = pos.clone().add(normal.clone().multiplyScalar(beamLen))
-      const beamGeo = new THREE.BufferGeometry().setFromPoints([pos, tip])
-      const beamCols = new Float32Array([
-        col.r,        col.g,        col.b,
-        col.r * 0.0,  col.g * 0.0,  col.b * 0.0,
-      ])
-      beamGeo.setAttribute('color', new THREE.BufferAttribute(beamCols, 3))
-      const beam = new THREE.Line(
-        beamGeo,
-        new THREE.LineBasicMaterial({
-          vertexColors: true, transparent: true,
-          opacity: 0.75, blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-      )
-      this.earth.add(beam)
-
-      this._points.push({
-        core, ring1, ring2, beam,
-        phase: Math.random() * Math.PI * 2,
-      })
-    }
-  }
-
-  _buildArcs() {
-    this._arcs = []
-    this.opts.arcs.forEach((arc, i) => {
-      const r = this.opts.radius
-      const from = this._llToVec(arc.from[0], arc.from[1], r)
-      const to   = this._llToVec(arc.to[0],   arc.to[1],   r)
-      const dist = from.distanceTo(to)
-      const lift = 0.12 + dist * 0.28
-      const mid = from.clone().add(to).multiplyScalar(0.5).normalize().multiplyScalar(r + lift)
-      const curve = new THREE.QuadraticBezierCurve3(from, mid, to)
-
-      const samples = 96
-      const points = curve.getPoints(samples)
-      const color = new THREE.Color(arc.color != null ? arc.color : this.opts.arcColor)
-
-      // base faint trail along the full path
-      const baseGeo = new THREE.BufferGeometry().setFromPoints(points)
-      const baseMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.15 })
-      this.earth.add(new THREE.Line(baseGeo, baseMat))
-
-      // moving comet — vertex-colored line that fades head to tail
-      const cometLen = 22
-      const positions = new Float32Array(cometLen * 3)
-      const colors = new Float32Array(cometLen * 3)
-      const cometGeo = new THREE.BufferGeometry()
-      cometGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-      cometGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-      const cometMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending })
-      const cometLine = new THREE.Line(cometGeo, cometMat)
-      this.earth.add(cometLine)
-
-      this._arcs.push({
-        curve, samples, cometLen, color,
-        positions, colors, geo: cometGeo,
-        duration: arc.duration != null ? arc.duration : 4200,
-        delay: arc.delay != null ? arc.delay : i * 700,
-      })
-    })
-  }
-
-  _llToVec(lat, lng, r) {
-    const phi = (90 - lat) * Math.PI / 180
-    const theta = (lng + 180) * Math.PI / 180
-    return new THREE.Vector3(
-      -r * Math.sin(phi) * Math.cos(theta),
-       r * Math.cos(phi),
-       r * Math.sin(phi) * Math.sin(theta)
-    )
-  }
-
-  _tick(now) {
-    if (!this._running) return
-    const t = now - this._start
-
-    if (this.opts.autoRotate) {
-      this.earth.rotation.y += this.opts.rotationSpeed * 16
-    }
-
-    // pulse tactical-station markers — two rings on offset phases (radar
-    // ping), beam opacity breathes in sync with the inner ring.
-    for (let i = 0; i < this._points.length; i++) {
-      const p = this._points[i]
-      const u = t * 0.0018 + p.phase
-
-      // inner ring — tighter ping
-      const s1 = 1 + 0.9 * (0.5 + 0.5 * Math.sin(u))
-      p.ring1.scale.setScalar(s1)
-      p.ring1.material.opacity = 0.95 * Math.max(0, 1 - (s1 - 1) / 1.8)
-
-      // outer ring — wider, slower, out of phase
-      const s2 = 1 + 1.6 * (0.5 + 0.5 * Math.sin(u + Math.PI))
-      p.ring2.scale.setScalar(s2)
-      p.ring2.material.opacity = 0.6 * Math.max(0, 1 - (s2 - 1) / 3.2)
-
-      // beacon beam — gentle breathing
-      p.beam.material.opacity = 0.45 + 0.35 * (0.5 + 0.5 * Math.sin(u))
-    }
-
-    // animate arcs
-    for (let i = 0; i < this._arcs.length; i++) {
-      const arc = this._arcs[i]
-      const cycle = arc.duration
-      const localT = ((t + arc.delay) % cycle) / cycle // 0..1
-      const headSample = localT * arc.samples
-      for (let k = 0; k < arc.cometLen; k++) {
-        const sT = (headSample - k * 0.8) / arc.samples
-        const clamped = Math.max(0, Math.min(1, sT))
-        const pos = arc.curve.getPoint(clamped)
-        arc.positions[k * 3]     = pos.x
-        arc.positions[k * 3 + 1] = pos.y
-        arc.positions[k * 3 + 2] = pos.z
-        const a = sT <= 0 || sT >= 1 ? 0 : (1 - k / arc.cometLen)
-        arc.colors[k * 3]     = arc.color.r * a
-        arc.colors[k * 3 + 1] = arc.color.g * a
-        arc.colors[k * 3 + 2] = arc.color.b * a
+    circle(0, 0, r, light, 'rgba(138,223,239,.58)', 1)
+    paths.forEach((line, i) => {
+      const pts = line.map(project),
+        phase = (time / (3.8 + (i % 4) * 0.52) + i * 0.381) % 1
+      const head = phase * 80
+      let pen = false
+      c.beginPath()
+      for (const [x, y, z] of pts) {
+        const front = z >= 0 || hypot(x, y) > r
+        if (front) {
+          if (pen) c.lineTo(x, y)
+          else c.moveTo(x, y)
+        }
+        pen = front
       }
-      arc.geo.attributes.position.needsUpdate = true
-      arc.geo.attributes.color.needsUpdate = true
-    }
-
-    // satellites
-    if (this._rings) {
-      for (const ring of this._rings) {
-        ring.userData.angle += ring.userData.speed * 16
-        const a = ring.userData.angle
-        ring.userData.sat.position.set(
-          Math.cos(a) * ring.userData.radius,
-          Math.sin(a) * ring.userData.radius,
-          0
-        )
+      c.strokeStyle = i < 4 ? 'rgba(94,248,191,.83)' : 'rgba(104,199,255,.64)'
+      c.lineWidth = i < 4 ? 1.35 : 1
+      c.stroke()
+      const pointAt = (t) => {
+        const n = Math.floor(t)
+        return pts[n].map((v, k) => v + (pts[n + 1][k] - v) * (t - n))
       }
+      const [x, y, z] = pointAt(head)
+      if (z < 0 && hypot(x, y) < r) return
+      const [sx, sy] = pointAt(Math.max(0, head - 15))
+      const trail = c.createLinearGradient(sx, sy, x, y)
+      trail.addColorStop(0, 'rgba(72,216,160,0)')
+      trail.addColorStop(1, '#e2fff7')
+      c.beginPath()
+      c.moveTo(x, y)
+      for (let j = Math.floor(head); j > head - 15 && j >= 0; j--) {
+        const [u, v, w] = pts[j]
+        if (w < 0 && hypot(u, v) < r) break
+        c.lineTo(u, v)
+      }
+      c.lineWidth = 2
+      c.strokeStyle = trail
+      c.stroke()
+      c.shadowBlur = 9
+      c.shadowColor = mint
+      circle(x, y, 2.2, 'white')
+      c.shadowBlur = 0
+    })
+    ports.forEach((point, i) => {
+      const [x, y, z] = project(point)
+      if (z <= 0) return
+      const phase = (time * 0.47 + i * 0.232) % 1
+      circle(x, y, 5 + phase * 12, null, `rgba(72,216,160,${0.75 * (1 - phase)})`)
+      circle(x, y, i ? 4 : 6, '#07111d', mint, 1.4)
+      circle(x, y, i ? 2 : 3, 'white')
+    })
+    c.restore()
+    const [x, y, z] = project(ports[0])
+    if (z > 0.06) {
+      const u = x * cr - y * sr,
+        v = x * sr + y * cr,
+        side = u > r * 0.25 ? -1 : 1
+      const end = u + side * r * 0.14,
+        base = v + r * 0.17
+      c.globalAlpha = Math.min(1, (z - 0.06) * 5)
+      c.beginPath()
+      c.moveTo(u, v + 7)
+      c.lineTo(u, base)
+      c.lineTo(end, base)
+      c.lineWidth = 1
+      c.strokeStyle = mint
+      c.stroke()
+      c.font = `500 ${Math.min(12, Math.max(9, r * 0.042))}px "JetBrains Mono", monospace`
+      const label = 'RALEIGH, NC',
+        size = c.measureText(label).width + 16
+      c.fillStyle = '#081522'
+      c.fillRect(side > 0 ? end : end - size, base - 11, size, 22)
+      c.textAlign = 'center'
+      c.fillStyle = '#a2ffdc'
+      c.fillText(label, end + (side * size) / 2, base + 3.5)
+      c.globalAlpha = 1
     }
-
-    this.renderer.render(this.scene, this.camera)
-    requestAnimationFrame(this._tick)
   }
-
-  destroy() {
-    this._running = false
-    this._resizeObs.disconnect()
-    this.renderer.dispose()
-    const el = this.renderer.domElement
-    if (el.parentNode) el.parentNode.removeChild(el)
+  function resize() {
+    width = canvas.clientWidth
+    if (!width) return
+    const ratio = Math.min(2, devicePixelRatio || 1)
+    canvas.width = canvas.height = Math.round(width * ratio)
+    c.setTransform(ratio, 0, 0, ratio, canvas.width / 2, canvas.height / 2)
+    radius = width * 0.401
+    const r = radius
+    ocean = c.createRadialGradient(-r * 0.45, -r * 0.66, 0, 0, 0, r)
+    ocean.addColorStop(0, '#163c54')
+    ocean.addColorStop(0.72, '#0b2037')
+    ocean.addColorStop(1, '#061224')
+    limb = c.createRadialGradient(0, 0, r, 0, 0, r * 1.22)
+    limb.addColorStop(0, '#48d8c452')
+    limb.addColorStop(0.18, '#4a90e22b')
+    limb.addColorStop(1, '#4a90e200')
+    light = c.createRadialGradient(0, 0, r * 0.8, 0, 0, r)
+    light.addColorStop(0, '#4a90e200')
+    light.addColorStop(0.87, '#4a90e234')
+    light.addColorStop(1, '#80f5ea90')
+    draw()
+  }
+  function tick(now) {
+    const dt = Math.min(0.06, (now - last) / 1000)
+    if (dt >= 1 / 33) {
+      time += dt
+      angle -= dt * 0.047
+      last = now
+      draw()
+    }
+    frame = requestAnimationFrame(tick)
+  }
+  function sync() {
+    cancelAnimationFrame(frame)
+    if (visible && !paused && !document.hidden && dragging === null) {
+      last = performance.now()
+      frame = requestAnimationFrame(tick)
+    }
+  }
+  const sizeObserver = new ResizeObserver(resize)
+  const viewObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    sync()
+  })
+  sizeObserver.observe(canvas)
+  viewObserver.observe(canvas)
+  resize()
+  on(document, 'visibilitychange', sync)
+  on(canvas, 'pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0) return
+    canvas.setPointerCapture(e.pointerId)
+    dragging = e.clientX
+    sync()
+  })
+  on(canvas, 'pointermove', (e) => {
+    if (dragging === null || !canvas.hasPointerCapture(e.pointerId)) return
+    angle += (e.clientX - dragging) / radius
+    dragging = e.clientX
+    draw()
+  })
+  on(canvas, 'lostpointercapture', () => {
+    dragging = null
+    sync()
+  })
+  on(canvas, 'keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    e.preventDefault()
+    angle += e.key === 'ArrowRight' ? 0.23 : -0.23
+    draw()
+  })
+  return {
+    setPaused(value) {
+      paused = value
+      sync()
+    },
+    destroy() {
+      cancelAnimationFrame(frame)
+      events.abort()
+      sizeObserver.disconnect()
+      viewObserver.disconnect()
+    },
   }
 }

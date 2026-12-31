@@ -150,16 +150,11 @@ const Support = () => {
       </Helmet>
 
       {/* Page hero */}
-      <section className="relative pt-36 pb-12 sm:pt-44 sm:pb-14 container-padding overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="boot flex items-center justify-center gap-2.5 mb-6" style={{ animationDelay: '0.05s' }}>
-            <span className="cursor-blink w-1.5 h-1.5 rounded-full bg-primary-green" style={{ boxShadow: '0 0 10px #48D8A0' }} />
-            <span className="hud-label text-[11px]">Service Desk · 24/7/365 Emergency Response</span>
-          </div>
-          <h1 className="boot hero-text font-display font-semibold leading-[1.02]" style={{ animationDelay: '0.16s' }}>
-            Submit a <span className="text-primary-green">Service Request</span>
-          </h1>
-          <p className="boot text-base sm:text-lg text-dim max-w-2xl mx-auto leading-relaxed mt-6" style={{ animationDelay: '0.3s' }}>
+      <section className="subhero">
+        <div className="frame">
+          <p className="eyeline">Service Desk · 24/7/365 Emergency Response</p>
+          <h1>Submit a <span className="text-primary-green">Service Request</span></h1>
+          <p className="chapter-sub">
             For authorized facility points of contact. Your request is logged, dispatched to our service team, and trackable by ticket number.
           </p>
           <div className="boot mt-6" style={{ animationDelay: '0.4s' }}>
@@ -259,8 +254,8 @@ const Support = () => {
 
                 {/* Access code */}
                 <div>
-                  <label className="block text-white font-medium mb-2">Facility Access Code *</label>
-                  <input
+                  <label htmlFor="support-facility-access-code" className="block text-white font-medium mb-2">Facility Access Code *</label>
+                  <input id="support-facility-access-code"
                     type="text"
                     {...register('accessCode', { required: 'Access code is required' })}
                     className="w-full form-input font-mono tracking-widest"
@@ -274,13 +269,13 @@ const Support = () => {
                 {/* Requester identity */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white font-medium mb-2">Your Name *</label>
-                    <input type="text" {...register('name', { required: 'Name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="Full name" />
+                    <label htmlFor="support-your-name" className="block text-white font-medium mb-2">Your Name *</label>
+                    <input id="support-your-name" type="text" {...register('name', { required: 'Name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="Full name" />
                     {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name.message}</p>}
                   </div>
                   <div>
-                    <label className="block text-white font-medium mb-2">Your Role *</label>
-                    <select {...register('role', { required: 'Role is required' })} className="w-full form-select">
+                    <label htmlFor="support-your-role" className="block text-white font-medium mb-2">Your Role *</label>
+                    <select id="support-your-role" {...register('role', { required: 'Role is required' })} className="w-full form-select">
                       <option value="">Select your role</option>
                       {REQUESTER_ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
                     </select>
@@ -290,13 +285,13 @@ const Support = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-white font-medium mb-2">Email Address *</label>
-                    <input type="email" {...register('email', { required: 'Email is required', pattern: validationPatterns.email })} className="w-full form-input" placeholder="name@va.gov" />
+                    <label htmlFor="support-email-address" className="block text-white font-medium mb-2">Email Address *</label>
+                    <input id="support-email-address" type="email" {...register('email', { required: 'Email is required', pattern: validationPatterns.email })} className="w-full form-input" placeholder="name@va.gov" />
                     {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>}
                   </div>
                   <div>
-                    <label className="block text-white font-medium mb-2">Callback Phone *</label>
-                    <input
+                    <label htmlFor="support-callback-phone" className="block text-white font-medium mb-2">Callback Phone *</label>
+                    <input id="support-callback-phone"
                       type="tel"
                       value={phoneNumber}
                       onChange={handlePhoneChange}
@@ -311,8 +306,8 @@ const Support = () => {
 
                 {/* Equipment */}
                 <div>
-                  <label className="block text-white font-medium mb-2">Equipment Affected *</label>
-                  <select {...register('equipment', { required: 'Please identify the equipment' })} className="w-full form-select">
+                  <label htmlFor="support-equipment-affected" className="block text-white font-medium mb-2">Equipment Affected *</label>
+                  <select id="support-equipment-affected" {...register('equipment', { required: 'Please identify the equipment' })} className="w-full form-select">
                     <option value="">Select equipment</option>
                     {EQUIPMENT_OPTIONS.map((eq) => <option key={eq} value={eq}>{eq}</option>)}
                   </select>
@@ -320,8 +315,8 @@ const Support = () => {
                 </div>
 
                 <div>
-                  <label className="block text-white font-medium mb-2">Building / Location Detail</label>
-                  <input type="text" {...register('location')} className="w-full form-input" placeholder="e.g., Central Plant, Building 2" />
+                  <label htmlFor="support-building-location-detail" className="block text-white font-medium mb-2">Building / Location Detail</label>
+                  <input id="support-building-location-detail" type="text" {...register('location')} className="w-full form-input" placeholder="e.g., Central Plant, Building 2" />
                 </div>
 
                 {/* Urgency — SOW-aligned definitions */}
@@ -367,8 +362,8 @@ const Support = () => {
 
                 {/* Description */}
                 <div>
-                  <label className="block text-white font-medium mb-2">Describe the Issue *</label>
-                  <textarea
+                  <label htmlFor="support-describe-the-issue" className="block text-white font-medium mb-2">Describe the Issue *</label>
+                  <textarea id="support-describe-the-issue"
                     {...register('description', { required: 'Please describe the issue' })}
                     rows={5}
                     className="w-full form-input resize-none"
@@ -378,8 +373,8 @@ const Support = () => {
                 </div>
 
                 <div>
-                  <label className="block text-white font-medium mb-2">Best Time to Reach You</label>
-                  <input type="text" {...register('callback')} className="w-full form-input" placeholder="e.g., Anytime, weekdays 0700–1600, after 1400" />
+                  <label htmlFor="support-best-time-to-reach-you" className="block text-white font-medium mb-2">Best Time to Reach You</label>
+                  <input id="support-best-time-to-reach-you" type="text" {...register('callback')} className="w-full form-input" placeholder="e.g., Anytime, weekdays 0700–1600, after 1400" />
                 </div>
 
                 <button type="submit" className={`w-full ${isEmergency ? 'py-3 rounded-lg font-medium text-white bg-red-500/80 hover:bg-red-500 border border-red-400/50 transition-colors' : 'glass-button-primary hover-glow'}`} disabled={isSubmitting}>

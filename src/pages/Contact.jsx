@@ -122,33 +122,33 @@ const Contact = () => {
         <div hidden><input name="bot-field" {...register('bot-field')} /></div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-white font-medium mb-2">First Name *</label>
-            <input type="text" {...register('firstName', { required: 'First name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="John" />
+            <label htmlFor="contact-first-name" className="block text-white font-medium mb-2">First Name *</label>
+            <input id="contact-first-name" type="text" {...register('firstName', { required: 'First name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="John" />
             {errors.firstName && <p className="text-red-400 text-sm mt-1">{errors.firstName.message}</p>}
           </div>
           <div>
-            <label className="block text-white font-medium mb-2">Last Name *</label>
-            <input type="text" {...register('lastName', { required: 'Last name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="Doe" />
+            <label htmlFor="contact-last-name" className="block text-white font-medium mb-2">Last Name *</label>
+            <input id="contact-last-name" type="text" {...register('lastName', { required: 'Last name is required', pattern: validationPatterns.name })} className="w-full form-input" placeholder="Doe" />
             {errors.lastName && <p className="text-red-400 text-sm mt-1">{errors.lastName.message}</p>}
           </div>
         </div>
         <div>
-          <label className="block text-white font-medium mb-2">Email Address *</label>
-          <input type="email" {...register('email', { required: 'Email is required', pattern: validationPatterns.email })} className="w-full form-input" placeholder="john.doe@agency.gov" />
+          <label htmlFor="contact-email-address" className="block text-white font-medium mb-2">Email Address *</label>
+          <input id="contact-email-address" type="email" {...register('email', { required: 'Email is required', pattern: validationPatterns.email })} className="w-full form-input" placeholder="john.doe@agency.gov" />
           {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>}
         </div>
         <div>
-          <label className="block text-white font-medium mb-2">Phone Number</label>
-          <input type="tel" name="phone" value={phoneNumber} onChange={handlePhoneChange} className="w-full form-input" placeholder="(555) 123-4567" maxLength="14" />
+          <label htmlFor="contact-phone-number" className="block text-white font-medium mb-2">Phone Number</label>
+          <input id="contact-phone-number" type="tel" name="phone" value={phoneNumber} onChange={handlePhoneChange} className="w-full form-input" placeholder="(555) 123-4567" maxLength="14" />
         </div>
         <div>
-          <label className="block text-white font-medium mb-2">Organization / Agency *</label>
-          <input type="text" {...register('company', { required: 'Organization name is required', pattern: validationPatterns.company })} className="w-full form-input" placeholder="Your Agency or Company" />
+          <label htmlFor="contact-organization-agency" className="block text-white font-medium mb-2">Organization / Agency *</label>
+          <input id="contact-organization-agency" type="text" {...register('company', { required: 'Organization name is required', pattern: validationPatterns.company })} className="w-full form-input" placeholder="Your Agency or Company" />
           {errors.company && <p className="text-red-400 text-sm mt-1">{errors.company.message}</p>}
         </div>
         <div>
-          <label className="block text-white font-medium mb-2">Sector</label>
-          <select {...register('industry')} className="w-full form-select">
+          <label htmlFor="contact-sector" className="block text-white font-medium mb-2">Sector</label>
+          <select id="contact-sector" {...register('industry')} className="w-full form-select">
             <option value="">Select your sector</option>
             {industries.map((industry) => <option key={industry} value={industry}>{industry}</option>)}
           </select>
@@ -165,8 +165,8 @@ const Contact = () => {
           </div>
         </div>
         <div>
-          <label className="block text-white font-medium mb-2">Message *</label>
-          <textarea {...register('message', { required: 'Please provide details about your inquiry' })} rows={4} className="w-full form-input resize-none" placeholder="Tell us about your contracting needs, teaming opportunities, or how we can support your federal mission..." />
+          <label htmlFor="contact-message" className="block text-white font-medium mb-2">Message *</label>
+          <textarea id="contact-message" {...register('message', { required: 'Please provide details about your inquiry' })} rows={4} className="w-full form-input resize-none" placeholder="Tell us about your contracting needs, teaming opportunities, or how we can support your federal mission..." />
           {errors.message && <p className="text-red-400 text-sm mt-1">{errors.message.message}</p>}
         </div>
         <button type="submit" className="w-full glass-button-primary hover-glow" disabled={isSubmitting}>
@@ -188,16 +188,11 @@ const Contact = () => {
       </Helmet>
 
       {/* Page hero */}
-      <section className="relative pt-36 pb-16 sm:pt-44 sm:pb-20 container-padding overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="boot flex items-center justify-center gap-2.5 mb-6" style={{ animationDelay: '0.05s' }}>
-            <span className="cursor-blink w-1.5 h-1.5 rounded-full bg-primary-green" style={{ boxShadow: '0 0 10px #48D8A0' }} />
-            <span className="hud-label text-[11px]">Open for Engagement · 24h Response</span>
-          </div>
-          <h1 className="boot hero-text font-display font-semibold leading-[1.02]" style={{ animationDelay: '0.16s' }}>
-            Partner with <span className="text-primary-green">Gridstream</span>
-          </h1>
-          <p className="boot text-base sm:text-lg text-dim max-w-2xl mx-auto leading-relaxed mt-6" style={{ animationDelay: '0.3s' }}>
+      <section className="subhero">
+        <div className="frame">
+          <p className="eyeline">Open for Engagement · 24h Response</p>
+          <h1>Partner with <span className="text-primary-green">Gridstream</span></h1>
+          <p className="chapter-sub">
             Whether you're a contracting officer seeking a capable veteran-owned prime, or a company looking for a trusted teaming partner — Gridstream is ready to deliver.
           </p>
         </div>
@@ -206,16 +201,16 @@ const Contact = () => {
       {/* Contact Section */}
       <section className="pb-24 container-padding border-t border-white/[0.06] pt-16">
         <div className="max-w-7xl mx-auto">
-          <div className={`grid gap-12 ${SHOW_FORM ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1 max-w-2xl mx-auto'}`}>
+          <div className={`grid gap-12 ${SHOW_FORM ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
 
             {/* Contact Form — set SHOW_FORM = true above to re-enable */}
             {SHOW_FORM && <ContactForm />}
 
             {/* Contact Information Sidebar */}
-            <div className="space-y-6">
+            <div className={SHOW_FORM ? 'space-y-6' : 'contact-grid'}>
               {/* Direct Contact */}
               <div className="glass-card" data-reveal>
-                <h3 className="text-xl font-display font-semibold mb-5 text-white">Contact Us Directly</h3>
+                <h2 className="text-xl font-display font-semibold mb-5 text-white">Contact Us Directly</h2>
                 <div className="space-y-4">
                   <div className="flex items-start space-x-4">
                     <div className="w-10 h-10 bg-primary-green/[0.12] rounded-md flex items-center justify-center flex-shrink-0 border border-primary-green/20">
@@ -244,7 +239,7 @@ const Contact = () => {
 
               {/* Why Gridstream */}
               <div className="glass-card" data-reveal style={{ transitionDelay: '80ms' }}>
-                <h3 className="text-xl font-display font-semibold mb-4 text-white">Why Partner With Gridstream?</h3>
+                <h2 className="text-xl font-display font-semibold mb-4 text-white">Why Partner With Gridstream?</h2>
                 <ul className="space-y-3 text-dim">
                   <li className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-primary-green rounded-full mt-2 flex-shrink-0"></div>
@@ -287,7 +282,7 @@ const Contact = () => {
 
               {/* What Happens Next */}
               <div className="glass-card" data-reveal style={{ transitionDelay: '240ms' }}>
-                <h3 className="text-xl font-display font-semibold mb-4 text-white">What Happens Next?</h3>
+                <h2 className="text-xl font-display font-semibold mb-4 text-white">What Happens Next?</h2>
                 <div className="space-y-4">
                   {[
                     ['01', 'Initial Consultation', "We'll schedule a call to understand your contracting needs and objectives"],
@@ -297,7 +292,7 @@ const Contact = () => {
                     <div key={n} className="flex items-start space-x-3">
                       <div className="w-7 h-7 bg-primary-green/[0.12] text-primary-green rounded-md flex items-center justify-center text-xs font-mono font-medium flex-shrink-0 border border-primary-green/25">{n}</div>
                       <div>
-                        <h4 className="text-white font-medium">{title}</h4>
+                        <h3 className="text-white font-medium">{title}</h3>
                         <p className="text-mute text-sm mt-0.5">{body}</p>
                       </div>
                     </div>

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Helmet } from 'react-helmet-async'
-import { ArrowDown, ArrowUpRight, FileSearch, Radar, ScanSearch, SquarePen } from 'lucide-react'
+import { Plus, ArrowDown, ArrowUpRight, FileSearch, Radar, ScanSearch, SquarePen } from 'lucide-react'
 import SectionHeader from '../components/SectionHeader'
 
 const PAGE_URL = 'https://gridstream.ai/ai-visibility'
@@ -136,10 +136,10 @@ const AIVisibility = () => (
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
     </Helmet>
 
-    <section className="container-padding pt-36 pb-16 sm:pt-44 sm:pb-24">
+    <section className="container-padding agent-hero">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.15fr_1fr] items-center gap-12 lg:gap-16">
         <div className="boot">
-          <p className="hud-label text-[11px] text-white/65 leading-relaxed mb-5">AI visibility · Competitive intelligence</p>
+          <p className="eyeline">AI visibility · Competitive intelligence</p>
           <h1 className="hero-text font-display font-semibold leading-[1.05] text-white">
             When buyers ask AI, do you make <span className="text-primary-green">the shortlist?</span>
           </h1>
@@ -175,7 +175,7 @@ const AIVisibility = () => (
           subtitle="Choose a market where you expect to compete. We work with sales and product marketing to find the questions that could decide who gets a call." />
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {services.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="glass-card" data-reveal>
+            <div key={title} data-reveal>
               <Icon className="w-6 h-6 text-primary-green mb-5" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="text-xl font-display font-semibold text-white mb-2">{title}</h3>
               <p className="text-dim leading-relaxed">{body}</p>
@@ -229,12 +229,12 @@ const AIVisibility = () => (
     <section id="faq" className="section-padding container-padding border-t border-white/[0.06] scroll-mt-20">
       <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_2fr] lg:gap-16 items-start">
         <SectionHeader index="04" eyebrow="FAQ" title="Working with" accent="Gridstream." align="left" />
-        <div className="divide-y divide-white/10" data-reveal>
+        <div className="disclosures faq">
           {faqs.map(({ q, a }) => (
-            <div key={q} className="py-6 first:pt-0 last:pb-0">
-              <h3 className="font-display font-semibold text-lg text-white mb-2">{q}</h3>
-              <p className="text-dim leading-relaxed">{a}</p>
-            </div>
+            <details key={q}>
+              <summary>{q}<Plus size={20} /></summary>
+              <p>{a}</p>
+            </details>
           ))}
         </div>
       </div>

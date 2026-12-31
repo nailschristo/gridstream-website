@@ -108,16 +108,11 @@ const SupportStatus = () => {
       </Helmet>
 
       {/* Page hero */}
-      <section className="relative pt-36 pb-12 sm:pt-44 sm:pb-14 container-padding overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="boot flex items-center justify-center gap-2.5 mb-6" style={{ animationDelay: '0.05s' }}>
-            <span className="cursor-blink w-1.5 h-1.5 rounded-full bg-primary-green" style={{ boxShadow: '0 0 10px #48D8A0' }} />
-            <span className="hud-label text-[11px]">Service Desk · Ticket Tracking</span>
-          </div>
-          <h1 className="boot hero-text font-display font-semibold leading-[1.02]" style={{ animationDelay: '0.16s' }}>
-            Check Ticket <span className="text-primary-green">Status</span>
-          </h1>
-          <p className="boot text-base sm:text-lg text-dim max-w-2xl mx-auto leading-relaxed mt-6" style={{ animationDelay: '0.3s' }}>
+      <section className="subhero">
+        <div className="frame">
+          <p className="eyeline">Service Desk · Ticket Tracking</p>
+          <h1>Check Ticket <span className="text-primary-green">Status</span></h1>
+          <p className="chapter-sub">
             Enter the ticket number from your confirmation to see live progress on your service request.
           </p>
         </div>

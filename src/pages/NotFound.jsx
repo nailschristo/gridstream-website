@@ -14,19 +14,14 @@ const NotFound = () => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <section className="relative pt-36 pb-24 sm:pt-44 sm:pb-32 container-padding overflow-hidden">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="boot flex items-center justify-center gap-2.5 mb-6" style={{ animationDelay: '0.05s' }}>
-            <span className="cursor-blink w-1.5 h-1.5 rounded-full bg-primary-green" style={{ boxShadow: '0 0 10px #48D8A0' }} />
-            <span className="hud-label text-[11px]">Error 404 · Route Not Found</span>
-          </div>
-          <h1 className="boot hero-text font-display font-semibold leading-[1.02]" style={{ animationDelay: '0.16s' }}>
-            This page is <span className="text-primary-green">off the grid.</span>
-          </h1>
-          <p className="boot text-base sm:text-lg text-dim max-w-xl mx-auto leading-relaxed mt-6" style={{ animationDelay: '0.3s' }}>
+      <section className="subhero">
+        <div className="frame">
+          <p className="eyeline">Error 404 · Route Not Found</p>
+          <h1>This page is <span className="text-primary-green">off the grid.</span></h1>
+          <p className="chapter-sub">
             The address you requested doesn&apos;t exist or has moved. Head back to the home page, or get in touch and we&apos;ll point you in the right direction.
           </p>
-          <div className="boot flex flex-wrap justify-center gap-3 mt-10" style={{ animationDelay: '0.42s' }}>
+          <div className="actions mt-10">
             <Link to="/" className="glass-button-primary">Back to home</Link>
             <Link to="/contact" className="glass-button-secondary">Contact us</Link>
           </div>

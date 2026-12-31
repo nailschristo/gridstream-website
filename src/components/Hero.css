@@ -1,0 +1,219 @@
+/* The map and headline occupy separate tracks; neither masks the other. */
+.world-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #07111d;
+  padding-top: var(--header, 80px);
+}
+.world-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 46% 72% at 78% 44%, #163350 0%, transparent 77%);
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  min-height: clamp(570px, calc(100svh - 190px), 810px);
+}
+.hero-message {
+  position: relative;
+  z-index: 1;
+  padding: 64px 0;
+}
+.hero-message h1 {
+  font-size: min(5.14vw, 79px);
+  font-weight: 550;
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+  width: max-content;
+}
+.hero-message h1 span {
+  color: var(--mint);
+}
+.hero-lead {
+  color: #bbcad7;
+  font-size: clamp(17px, 1.33vw, 20px);
+  line-height: 1.55;
+  max-width: 28em;
+  margin: 28px 0 36px;
+  text-wrap: pretty;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.atlas {
+  position: relative;
+  width: 113%;
+  margin-left: -4%;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.atlas::before,
+.atlas::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  z-index: -1;
+}
+.atlas::before {
+  background: repeating-conic-gradient(from 0deg, #b9e9ff66 0deg 0.16deg, transparent 0.16deg 2deg);
+  mask: radial-gradient(closest-side, transparent 98%, black 98%);
+}
+.atlas::after {
+  inset: 6.9%;
+  border: 1px solid #9bc8ea26;
+}
+.atlas canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  border-radius: 50%;
+}
+.atlas canvas:active {
+  cursor: grabbing;
+}
+.atlas-tools {
+  position: absolute;
+  bottom: 4%;
+  right: 5%;
+  font-size: 10px;
+  color: #adbed0;
+  letter-spacing: 0.09em;
+}
+.atlas-tools span {
+  gap: 7px;
+}
+.atlas-tools button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: white;
+  border: 1px solid #9bc8ea55;
+  background: #0b192c;
+}
+.atlas-tools button:hover {
+  color: var(--mint);
+  border-color: currentColor;
+}
+.registry {
+  background: #081522;
+  border-block: 1px solid #b6e2ff22;
+}
+.registry dl {
+  display: grid;
+  grid-template-columns: 1fr 0.83fr 1.12fr auto;
+  padding-block: 29px;
+  gap: 1rem;
+}
+.registry dl div:not(:first-child) {
+  border-left: 1px solid #9bc8ea32;
+  padding-left: clamp(24px, 5vw, 80px);
+}
+.registry dt {
+  color: #97afc3;
+  font-size: 10.5px;
+  margin-bottom: 6px;
+}
+.registry dd {
+  font:
+    500 clamp(14px, 1.15vw, 17px)/1.5 'JetBrains Mono',
+    monospace;
+  letter-spacing: 0.01em;
+}
+.registry b {
+  color: var(--mint);
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .hero-message .actions {
+    gap: 8px;
+  }
+  .hero-message .actions a {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .atlas-tools {
+    bottom: 0;
+  }
+  .atlas-tools span {
+    display: none;
+  }
+  .hero-lead {
+    max-width: 95%;
+  }
+}
+@media (max-width: 900px) {
+  .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-message {
+    padding: 54px 0 0;
+  }
+  .hero-message h1 {
+    font-size: min(9.5vw, 72px);
+  }
+  .hero-lead {
+    max-width: 35em;
+    margin: 21px 0 26px;
+  }
+  .kicker {
+    font-size: 10.5px;
+    margin-bottom: 20px;
+    letter-spacing: 0.105em;
+    gap: 8px;
+  }
+  .atlas {
+    width: min(108%, 520px);
+    align-self: center;
+    margin: 0 -4% 20px;
+  }
+  .atlas-tools {
+    right: 4%;
+    bottom: 0;
+  }
+  .atlas-tools span {
+    display: none;
+  }
+  .registry dl {
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 24px 10px;
+  }
+  .registry dl div:not(:first-child) {
+    border: none;
+    padding: 0;
+  }
+  .registry dd {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  .world-hero::before {
+    background: radial-gradient(ellipse 70% 40% at 50% 63%, #163350, transparent);
+  }
+}
+@media (max-width: 550px) {
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-message {
+    padding-top: 36px;
+  }
+  .hero-lead {
+    font-size: 16px;
+  }
+  .kicker {
+    font-size: clamp(9px, 2.55vw, 11px);
+  }
+}

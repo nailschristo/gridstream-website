@@ -49,19 +49,14 @@ const About = () => {
       </Helmet>
 
       {/* Page hero */}
-      <section className="relative pt-36 pb-16 sm:pt-44 sm:pb-24 container-padding overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="boot flex items-center justify-center gap-2.5 mb-6" style={{ animationDelay: '0.05s' }}>
-            <span className="cursor-blink w-1.5 h-1.5 rounded-full bg-primary-green" style={{ boxShadow: '0 0 10px #48D8A0' }} />
-            <span className="hud-label text-[11px]">Veteran-Owned · Federal Prime</span>
-          </div>
-          <h1 className="boot hero-text font-display font-semibold leading-[1.02]" style={{ animationDelay: '0.16s' }}>
-            About <span className="text-primary-green">Gridstream</span>
-          </h1>
-          <p className="boot text-base sm:text-lg text-dim max-w-2xl mx-auto leading-relaxed mt-6" style={{ animationDelay: '0.3s' }}>
+      <section className="subhero">
+        <div className="frame">
+          <p className="eyeline">Veteran-Owned · Federal Prime</p>
+          <h1>About <span className="text-primary-green">Gridstream</span></h1>
+          <p className="chapter-sub">
             A veteran-owned federal contractor built on military values, federal contracting expertise, and an unwavering commitment to mission success.
           </p>
-          <div className="boot mt-8 flex justify-center" style={{ animationDelay: '0.42s' }}>
+          <div className="mt-8 flex">
             <a
               href="/Gridstream-Capabilities-Statement.pdf"
               download="Gridstream-Capabilities-Statement.pdf"
@@ -127,14 +122,12 @@ const About = () => {
             accent="operate."
             subtitle="The same values that define military service define how we do business."
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {values.map((value, index) => (
-              <div key={index} className="glass-card text-center" data-reveal style={{ transitionDelay: `${index * 80}ms` }}>
-                <div className="w-12 h-12 bg-primary-green/[0.12] rounded-md flex items-center justify-center mb-4 mx-auto border border-primary-green/20">
-                  <value.icon className="w-6 h-6 text-primary-green" strokeWidth={1.5} />
-                </div>
-                <h3 className="text-lg font-display font-semibold mb-2 text-white">{value.title}</h3>
-                <p className="text-dim text-sm leading-relaxed">{value.description}</p>
+          <div className="value-list grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+            {values.map(({title, description, icon: Icon}) => (
+              <div key={title} data-reveal>
+                <Icon className="text-primary-green mb-6" size={26} strokeWidth={1.5} />
+                <h3>{title}</h3>
+                <p>{description}</p>
               </div>
             ))}
           </div>
@@ -227,9 +220,9 @@ const About = () => {
             </div>
           </div>
 
-          <div className="glass-card max-w-2xl mx-auto" data-reveal>
+          <div className="glass-card max-w-6xl mx-auto" data-reveal>
             <p className="hud-label text-[11px] mb-6 text-center">Federal Business Identifiers</p>
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-6">
               <div className="text-center">
                 <p className="hud-label text-[10px] mb-2">CAGE Code</p>
                 <p className="text-white font-mono text-xl sm:text-2xl font-medium tracking-widest">12H34</p>

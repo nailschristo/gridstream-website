@@ -4,11 +4,11 @@ import { SHOW_AGENTIC, SHOW_AI_VISIBILITY } from '../config'
 
 const Footer = () => {
   return (
-    <footer className="bg-primary-dark/90 border-t border-white/[0.08] mt-20">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="site-end">
+      <div className="frame py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-4 sm:grid-cols-2 gap-8">
           {/* Company Info */}
-          <div className="col-span-1 md:col-span-2">
+          <div className="col-span-1 sm:col-span-2">
             <div className="mb-4">
               <img
                 src="/gridstream-logo-white.svg"
@@ -19,17 +19,7 @@ const Footer = () => {
             <p className="text-white/60 mb-5 max-w-md leading-relaxed text-sm">
               A veteran-owned firm specializing in federal government contracting — delivering excellence across training &amp; graphic design, engineering, logistics, material sourcing, and program management.
             </p>
-            <div className="flex flex-wrap gap-2">
-              <span className="px-2.5 py-1 bg-primary-green/[0.12] text-primary-green text-xs rounded border border-primary-green/30 tracking-wide">
-                SDVOSB Certified
-              </span>
-              <span className="px-2.5 py-1 bg-primary-green/[0.12] text-primary-green text-xs rounded border border-primary-green/30 tracking-wide">
-                VOSB Certified
-              </span>
-              <span className="px-2.5 py-1 bg-accent-blue/[0.12] text-accent-blue text-xs rounded border border-accent-blue/30 tracking-wide">
-                NC HUB Certified
-              </span>
-            </div>
+            <a className="quiet-link" download href="/Gridstream-Capabilities-Statement.pdf">Capabilities statement ↓</a>
           </div>
 
           {/* Quick Links */}
@@ -108,7 +98,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-white/[0.08] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-white/40 text-sm" suppressHydrationWarning>
+          <p className="text-dim text-sm" suppressHydrationWarning>
             © {new Date().getFullYear()} Gridstream. All rights reserved.
           </p>
         </div>
